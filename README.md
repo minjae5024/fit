@@ -193,3 +193,31 @@ SSAFY 15기 특화 프로젝트 · 서울 5반 A504
 장수철 · 박세은 · 여성욱 · 홍성경 · 김민재
 
 [GitLab 기여 이력](https://lab.ssafy.com/s15-bigdata-dist-sub1/S15P21A504/-/graphs/main) · [포팅 매뉴얼과 시연 자료](exec/README.md) · [개발 당시 기여 가이드](CONTRIBUTING.md)
+
+---
+
+## 공개판 안내
+
+- SSAFY 15기 특화 프로젝트 Fit의 저장소를 팀원 동의를 받아 공개한 사본입니다. 원본은 SSAFY GitLab에 있습니다.
+- 공개하며 바꾼 것은 실제 서버 IP와 도메인을 예시 주소(`203.0.113.x`, `example.com`)로, 화면 설정에 있던 외부 서비스 공개 키를 `pk_REDACTED`로 바꾼 것뿐입니다. 그 밖의 코드와 커밋은 원본과 같습니다.
+- 브랜치는 `main`과 `develop`만 옮겼습니다. GitLab의 MR과 Jira는 옮기지 않았습니다. 커밋 제목의 `[S15P21A504-번호]`가 Jira 작업 키입니다.
+
+## 이민재(minjae5024)가 맡은 부분
+
+배포 환경(Jenkins, EC2, HTTPS, 환경별 배포), 세션 로그인과 이메일 인증, AI 모의 면접(서버 전체와 화면 첫 버전, 비언어와 음성 피드백), 채용공고 이미지 인식 개선을 맡았고, 팀원의 MR 병합을 담당했습니다.
+
+| 영역 | 경로 |
+|---|---|
+| 배포 | `Jenkinsfile`, `infra` |
+| 로그인과 이메일 인증 | `backend/src/main/java/com/ssafy/companyanalysis/auth`, `frontend/src/features/auth` |
+| AI 모의 면접 | `backend/src/main/java/com/ssafy/companyanalysis/interview`, `frontend/src/features/interview` |
+
+| 커밋 | 내용 |
+|---|---|
+| `da47753` | EC2 배포 구조, HTTPS, Jenkins 도입 |
+| `c8da696` | CD 배포 단계 추가, 환경별 이미지 태그 분리 |
+| `13e47e1` | 세션 기반 로그인과 이메일 인증 |
+| `a7c61be`, `61de072` | AI 모의 면접, 비언어와 음성 피드백 |
+| `776581f` | 채용공고 파싱 개선 |
+
+코드의 대부분은 AI 코딩 도구(Claude Code, Codex)로 작성했습니다. 기능 범위와 설계 결정, 결과 확인, 병합은 제가 했습니다.
